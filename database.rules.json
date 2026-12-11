@@ -1,0 +1,31 @@
+{
+ "rules": {
+ "users": {
+ "$uid": {
+ ".read": "auth != null && auth.uid === $uid",
+ ".write": "auth != null && auth.uid === $uid",
+ ".validate": "newData.hasChildren(['email', 'createdAt'])",
+ "email": { ".validate": "newData.isString() && newData.val().length <= 254" },
+ "createdAt": { ".validate": "newData.isNumber()" },
+ "$other": { ".validate": false }
+ }
+ },
+ "tasks": {
+ "$uid": {
+ ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
+ ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
+ ".indexOn": ["createdAt"],
+ "$taskId": {
+ ".validate": "newData.hasChildren(['title', 'completed', 'createdAt'])",
+ "title": {
+ ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+ },
+ "completed": { ".validate": "newData.isBoolean()" },
+ "createdAt": { ".validate": "newData.isNumber()" },
+ "updatedAt": { ".validate": "newData.isNumber()" },
+ "$other": { ".validate": false }
+ }
+ }
+ }
+ }
+}
